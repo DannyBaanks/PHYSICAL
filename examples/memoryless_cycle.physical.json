@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "components": [
+    { "id": "a", "type": "dup", "position": [0, 0] },
+    { "id": "b", "type": "dup", "position": [1, 0] }
+  ],
+  "connections": [
+    { "from": "a", "to": "b" },
+    { "from": "b", "to": "a" }
+  ],
+  "metadata": {
+    "description": "Invalid: memoryless cycle (dup components have no memory)"
+  }
+}

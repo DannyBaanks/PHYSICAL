@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "components": [
+    { "id": "init", "type": "constant", "value": 1, "position": [0, 0] },
+    { "id": "tape", "type": "tape", "position": [1, 0] },
+    { "id": "out", "type": "output", "position": [2, 0] }
+  ],
+  "connections": [
+    { "from": "init", "to": "tape", "port": "write" },
+    { "from": "init", "to": "tape", "port": "move" },
+    { "from": "tape", "to": "out", "port": "in" }
+  ],
+  "metadata": {
+    "description": "Tape test: write 1, move right, read next cell (should be 0)"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": "0.1",
+  "components": [
+    { "id": "in", "type": "input", "position": [0, 0] },
+    { "id": "threshold", "type": "constant", "value": 10, "position": [1, 0] },
+    { "id": "cmp", "type": "lt", "position": [2, 0] },
+    { "id": "branch", "type": "branch", "position": [3, 0] },
+    { "id": "high", "type": "constant", "value": 100, "position": [4, -1] },
+    { "id": "low", "type": "constant", "value": -100, "position": [4, 1] },
+    { "id": "out", "type": "output", "position": [5, 0] }
+  ],
+  "connections": [
+    { "from": "in", "to": "cmp", "port": "left" },
+    { "from": "threshold", "to": "cmp", "port": "right" },
+    { "from": "cmp", "to": "branch", "port": "cond" },
+    { "from": "high", "to": "branch", "port": "then" },
+    { "from": "low", "to": "branch", "port": "else" },
+    { "from": "branch", "to": "out" }
+  ],
+  "metadata": {
+    "description": "if input < 10 then 100 else -100"
+  }
+}

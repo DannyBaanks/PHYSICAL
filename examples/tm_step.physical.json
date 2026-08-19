@@ -1,0 +1,34 @@
+{
+  "version": "0.1",
+  "components": [
+    { "id": "zero", "type": "constant", "value": 0, "position": [0, 0] },
+    { "id": "one", "type": "constant", "value": 1, "position": [1, 0] },
+    { "id": "write1", "type": "constant", "value": 1, "position": [0, 1] },
+    { "id": "mover", "type": "constant", "value": 1, "position": [1, 1] },
+    { "id": "tape", "type": "tape", "position": [1, 1] },
+    { "id": "eq0", "type": "eq", "position": [2, 0] },
+    { "id": "branch", "type": "branch", "position": [3, 0] },
+    { "id": "write1b", "type": "constant", "value": 1, "position": [4, -1] },
+    { "id": "write0", "type": "constant", "value": 0, "position": [4, 1] },
+    { "id": "moveR", "type": "constant", "value": 1, "position": [5, 0] },
+    { "id": "moveL", "type": "constant", "value": -1, "position": [5, 1] },
+    { "id": "read", "type": "output", "position": [6, 0] },
+    { "id": "pos", "type": "output", "position": [6, 1] }
+  ],
+  "connections": [
+    { "from": "zero", "to": "tape", "port": "write" },
+    { "from": "zero", "to": "tape", "port": "move" },
+    { "from": "tape", "to": "eq0", "port": "left" },
+    { "from": "zero", "to": "eq0", "port": "right" },
+    { "from": "eq0", "to": "branch", "port": "cond" },
+    { "from": "write1", "to": "branch", "port": "then" },
+    { "from": "zero", "to": "branch", "port": "else" },
+    { "from": "branch", "to": "tape", "port": "write" },
+    { "from": "one", "to": "tape", "port": "move" },
+    { "from": "tape", "to": "read", "port": "in" },
+    { "from": "tape", "to": "pos", "port": "in", "out_port": "pos" }
+  ],
+  "metadata": {
+    "description": "Turing machine step: if current cell == 0, write 1 and move right; else write 0 and move right"
+  }
+}

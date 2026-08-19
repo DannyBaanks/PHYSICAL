@@ -1,0 +1,18 @@
+{
+  "version": "0.1",
+  "components": [
+    { "id": "seed", "type": "input", "position": [0, 0] },
+    { "id": "state", "type": "state", "params": { "initial": 1 }, "position": [1, 0] },
+    { "id": "mul", "type": "mul", "position": [2, 0] },
+    { "id": "out", "type": "output", "position": [3, 0] }
+  ],
+  "connections": [
+    { "from": "seed", "to": "mul", "port": "left" },
+    { "from": "state", "to": "mul", "port": "right" },
+    { "from": "mul", "to": "state" },
+    { "from": "state", "to": "out" }
+  ],
+  "metadata": {
+    "description": "Multiplicative accumulator: state = state * seed each tick"
+  }
+}

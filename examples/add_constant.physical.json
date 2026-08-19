@@ -1,0 +1,17 @@
+{
+  "version": "0.1",
+  "components": [
+    { "id": "in", "type": "input", "position": [0, 0] },
+    { "id": "k", "type": "constant", "value": 5, "position": [1, 0] },
+    { "id": "add", "type": "add", "position": [2, 0] },
+    { "id": "out", "type": "output", "position": [3, 0] }
+  ],
+  "connections": [
+    { "from": "in", "to": "add", "port": "left" },
+    { "from": "k", "to": "add", "port": "right" },
+    { "from": "add", "to": "out" }
+  ],
+  "metadata": {
+    "description": "input + constant -> output"
+  }
+}

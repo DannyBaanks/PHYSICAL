@@ -1,0 +1,11 @@
+{
+  "version": "0.1",
+  "components": [
+    { "id": "a", "type": "input", "position": [0, 0] },
+    { "id": "a", "type": "output", "position": [1, 0] }
+  ],
+  "connections": [],
+  "metadata": {
+    "description": "Invalid: duplicate IDs"
+  }
+}

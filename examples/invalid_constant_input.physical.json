@@ -1,0 +1,13 @@
+{
+  "version": "0.1",
+  "components": [
+    { "id": "a", "type": "input", "position": [0, 0] },
+    { "id": "b", "type": "constant", "value": 5, "position": [1, 0] }
+  ],
+  "connections": [
+    { "from": "a", "to": "b" }
+  ],
+  "metadata": {
+    "description": "Invalid: constant has no input ports"
+  }
+}

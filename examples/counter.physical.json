@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "components": [
+    { "id": "tick", "type": "input", "position": [0, 0] },
+    { "id": "state", "type": "state", "params": { "initial": 0 }, "position": [1, 0] },
+    { "id": "one", "type": "constant", "value": 1, "position": [1, 1] },
+    { "id": "add", "type": "add", "position": [2, 0] },
+    { "id": "out", "type": "output", "position": [3, 0] }
+  ],
+  "connections": [
+    { "from": "tick", "to": "state" },
+    { "from": "state", "to": "add", "port": "left" },
+    { "from": "one", "to": "add", "port": "right" },
+    { "from": "add", "to": "state" },
+    { "from": "state", "to": "out" }
+  ],
+  "metadata": {
+    "description": "Counter: each tick increments state"
+  }
+}

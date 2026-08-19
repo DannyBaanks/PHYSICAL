@@ -1,0 +1,19 @@
+{
+  "version": "0.1",
+  "components": [
+    { "id": "zero", "type": "constant", "value": 0, "position": [0, 0] },
+    { "id": "one", "type": "constant", "value": 1, "position": [1, 0] },
+    { "id": "tape", "type": "tape", "position": [1, 1] },
+    { "id": "read", "type": "output", "position": [2, 0] },
+    { "id": "pos", "type": "output", "position": [2, 1] }
+  ],
+  "connections": [
+    { "from": "zero", "to": "tape", "port": "write" },
+    { "from": "zero", "to": "tape", "port": "move" },
+    { "from": "tape", "to": "read", "port": "in" },
+    { "from": "tape", "to": "pos", "port": "in", "out_port": "pos" }
+  ],
+  "metadata": {
+    "description": "Write 0, don't move, read current cell (should be 0), position should be 0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "components": [
+    { "id": "in", "type": "input", "position": [0, 0] },
+    { "id": "out", "type": "output", "position": [1, 0] },
+    { "id": "orphan", "type": "constant", "value": 42, "position": [10, 10] }
+  ],
+  "connections": [
+    { "from": "in", "to": "out" }
+  ],
+  "metadata": {
+    "description": "Warning: orphan component not connected"
+  }
+}
